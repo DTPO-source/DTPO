@@ -18,347 +18,123 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary-color: #2563eb;
-      --primary-hover: #1d4ed8;
-      --text-primary: #1e293b;
-      --text-secondary: #64748b;
-      --background-primary: #ffffff;
-      --background-secondary: #f8fafc;
-      --border-color: #e2e8f0;
-      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-      --gradient-accent: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-      --border-radius: 12px;
-      --border-radius-lg: 16px;
-      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-y: scroll; }
-    body {
-      margin: 0;
-      color: var(--text-primary);
-      background: var(--background-primary);
-      font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    .hero { position: relative; overflow: hidden; }
-    .hero-body { padding: 4rem 1.5rem; }
-    .hero:not(.teaser) .hero-body { padding-bottom: 1rem; }
-    .container { width: 100%; margin: 0 auto; position: relative; }
-    .container.is-widescreen { max-width: 1344px; }
-    .container.is-max-desktop { max-width: 960px; }
-    .container.is-fluid { max-width: none; padding-left: 32px; padding-right: 32px; }
-    .has-text-centered { text-align: center; }
-
-    .publication-title {
-      margin: 0 0 1rem;
-      color: var(--text-primary);
-      font-family: Inter, sans-serif;
-      font-size: 3rem;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .publication-links { padding-bottom: 24px; text-align: center; }
-    .link-block a { margin: 8px 4px; }
-    .button {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      height: 2.5em;
-      padding: calc(0.5em - 1px) 1em;
-      overflow: hidden;
-      color: #fff;
-      background: var(--text-primary);
-      border: 0;
-      border-radius: var(--border-radius);
-      box-shadow: var(--shadow-md);
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.5;
-      text-decoration: none;
-      transition: var(--transition);
-      vertical-align: top;
-    }
-    .button:hover, .button:focus-visible {
-      color: #fff;
-      background: var(--primary-color);
-      box-shadow: var(--shadow-lg);
-      transform: translateY(-2px);
-    }
-    .github-mark { width: 1em; height: 1em; fill: currentColor; }
-
-    .teaser { font-family: Inter, sans-serif; }
-    .teaser .hero-body { padding: 0.25rem 0.5rem 4rem; }
-    .teaser-container { width: 100%; max-width: none; }
-    .teaser-video-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-      align-items: stretch;
-    }
-    .teaser-video-item { min-width: 0; }
-    .teaser-video {
-      display: block;
-      width: 100%;
-      height: calc((100vw - 2.25rem) / 2 * 0.48);
-      min-height: 260px;
-      max-height: 460px;
-      background: #000;
-      border-radius: 8px;
-      object-fit: contain;
-    }
-    .teaser-video-title {
-      margin: 0.75rem 0 0;
-      color: var(--text-primary);
-      font-size: 1.55rem;
-      font-weight: 600;
-      line-height: 1.25;
-      text-align: center;
-    }
-
-    .section { padding: 3rem 1.5rem; }
-    .hero.is-light {
-      background: var(--background-secondary);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-    .abstract-column { width: 82%; margin: 0 auto; padding: 12px; text-align: center; }
-    .title.is-3 {
-      position: relative;
-      margin: 0 0 2rem;
-      padding-bottom: 1rem;
-      color: var(--text-primary);
-      font-family: Inter, sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1.125;
-    }
-    .title.is-3::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 60px;
-      height: 3px;
-      background: var(--gradient-accent);
-      border-radius: 2px;
-      transform: translateX(-50%);
-    }
-    .abstract-content {
-      color: var(--text-secondary);
-      font-size: 1.1rem;
-      line-height: 1.8;
-      text-align: justify;
-    }
-    .abstract-content p { margin: 0 0 1.5rem; }
-
-    .results-carousel {
-      position: relative;
-      max-width: 1152px;
-      margin: 0 auto;
-      padding: 1rem 0;
-      overflow: hidden;
-    }
-    .hero.is-small .hero-body { padding: 1.5rem 1.5rem 1rem; }
-    .carousel-track { display: flex; transition: transform 300ms ease; }
-    .carousel-item {
-      min-width: calc(100% - 2rem);
-      margin: 1rem;
-      padding: 1.5rem;
-      overflow: hidden;
-      background: var(--background-primary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--border-radius-lg);
-      box-shadow: var(--shadow-md);
-      transition: var(--transition);
-    }
-    .carousel-item:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
-    .result-image {
-      display: block;
-      width: 100%;
-      border-radius: var(--border-radius);
-    }
-    .result-image { height: auto; }
-    .carousel-caption {
-      margin: 1rem 0 0;
-      color: var(--text-secondary);
-      font-size: 1rem;
-      font-weight: 500;
-      line-height: 1.25;
-      text-align: center;
-    }
-    .carousel-button {
-      position: absolute;
-      top: 50%;
-      z-index: 2;
-      width: 42px;
-      height: 42px;
-      color: #fff;
-      background: rgba(30, 41, 59, 0.78);
-      border: 0;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1.35rem;
-      transform: translateY(-50%);
-    }
-    .carousel-button.previous { left: 2rem; }
-    .carousel-button.next { right: 2rem; }
-
-    .scroll-to-top {
-      position: fixed;
-      right: 2rem;
-      bottom: 2rem;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 50px;
-      height: 50px;
-      color: #fff;
-      background: var(--primary-color);
-      border: 0;
-      border-radius: 50%;
-      box-shadow: var(--shadow-lg);
-      cursor: pointer;
-      font-size: 1.2rem;
-      opacity: 0;
-      visibility: hidden;
-      transition: var(--transition);
-    }
-    .scroll-to-top.visible { opacity: 1; visibility: visible; }
-    .scroll-to-top:hover { background: var(--primary-hover); box-shadow: var(--shadow-xl); transform: translateY(-3px); }
-
-    @media screen and (max-width: 768px) {
-      .hero-body { padding: 2rem 1rem; }
-      .publication-title { margin-bottom: 1.5rem; font-size: 2.5rem; line-height: 1.2; }
-      .button { margin: 0.25rem; padding: 0.75rem 1rem; font-size: 0.875rem; }
-      .teaser .hero-body { padding: 1rem; }
-      .abstract-column { width: 100%; }
-      .abstract-content { font-size: 1rem; }
-      .carousel-item { margin: 0.5rem; padding: 1rem; min-width: calc(100% - 1rem); }
-      .carousel-button.previous { left: 1rem; }
-      .carousel-button.next { right: 1rem; }
-    }
-    @media screen and (max-width: 480px) {
-      .publication-title { font-size: 2rem; }
-      .hero-body { padding: 1.5rem 0.75rem; }
-      .link-block { display: block; margin-bottom: 0.5rem; }
-      .button { width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+*{box-sizing:border-box}
+html{scroll-padding-top:22px}
+body{margin:0;background:#f6f8fa;color:#151e31;font:16px/1.72 Inter,Arial,sans-serif}
+main{width:min(1080px,94%);margin:clamp(20px,5vw,72px) auto}
+header,section{background:white;border:1px solid #e7eaef;border-radius:22px;padding:clamp(24px,4vw,52px);box-shadow:0 12px 36px #1728430a;margin-bottom:24px}
+header{text-align:center;padding-block:clamp(42px,5vw,74px)}
+.venue{font-size:13px;letter-spacing:.1em;color:#27568d;text-transform:uppercase;font-weight:800}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(32px,4.4vw,56px);line-height:1.1;letter-spacing:-.055em;margin:18px auto 24px;text-wrap:balance}
+h1 span{display:block}
+.authors{font-size:17px;text-wrap:balance}
+strong{color:#255589}
+.lab,figcaption{font-size:15px;color:#596575;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+nav a,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #dde2e9;border-radius:30px;padding:10px 16px;background:white;color:inherit;font:600 14px/1.5 Inter,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 12px #14274309;cursor:pointer}
+nav a:hover,button:hover{background:#eff6ff;color:#224e83;border-color:#abc2df}
+svg{width:17px;height:17px}
+.github-mark{fill:currentColor}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.22;letter-spacing:-.04em}
+section p{color:#364255;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+figure{min-width:0;text-align:center}
+video,img{display:block;width:100%;border-radius:12px}
+video{background:#101724;aspect-ratio:16/9}
+figcaption{margin-top:12px;font-weight:500}
+#system>figure{margin:30px auto;max-width:870px}
+.grid img{aspect-ratio:1.55;object-fit:contain}
+#system a{display:block;cursor:zoom-in}
+#system a:hover{outline:2px solid #c5d9ee;border-radius:12px}
+.cite{display:flex;align-items:center;justify-content:space-between}
+pre{margin:22px 0 0;padding:22px;border-radius:12px;background:#f4f7fb;color:#223c60;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 monospace}
+footer{text-align:center}footer a{color:#29598d;font-size:14px}
+@media(max-width:740px){
+.grid{grid-template-columns:1fr}
+main{width:calc(100% - 24px);margin:14px auto}
+header,section{padding-inline:19px;margin-bottom:14px;border-radius:16px}
+h1{font-size:clamp(26px,7.3vw,38px)}
+.authors{font-size:16px}
+nav a{padding:9px 12px}
+.grid img{aspect-ratio:auto}
+pre{padding:14px;font-size:13px}
+}
+</style>
 </head>
 <body>
-  <button class="scroll-to-top" type="button" title="Scroll to top" aria-label="Scroll to top">&#8593;</button>
-
-  <main id="main-content">
-    <section class="hero">
-      <div class="hero-body">
-        <div class="container is-widescreen">
-          <div class="has-text-centered">
-            <h1 class="publication-title">Digital Twin for 5G AI-RAN: Sim-to-Real Gap Measurement and Optimization</h1>
-            <div class="publication-links">
-              <span class="link-block">
-                <a class="button" href="https://github.com/DTPO-source/DTPO" target="_blank" rel="noopener noreferrer">
-                  <svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.3-5.27-1.29-5.27-5.7 0-1.26.45-2.3 1.2-3.1-.12-.3-.52-1.47.11-3.06 0 0 .98-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.75.8 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.2.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
-                  <span>Code</span>
-                </a>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero teaser" aria-label="Demo videos">
-      <div class="container is-fluid teaser-container">
-        <div class="hero-body">
-          <div class="teaser-video-grid" id="video-demo-section">
-            <div class="teaser-video-item">
-              <video class="teaser-video" autoplay controls muted loop playsinline preload="metadata" aria-label="Real-world 100 MHz channel measurement demo">
+<main id="top">
+<header>
+<p class="venue">IEEE INFOCOM · 2027</p>
+<h1><span>Digital Twin for 5G AI-RAN:</span> Sim-to-Real Gap Measurement and Optimization</h1>
+<p class="authors"><strong>Peihao Yan</strong>, Ruxin Lin, Qijun Wang, Huacheng Zeng</p>
+<p class="lab">INSS Lab, Michigan State University</p>
+<nav aria-label="Project resources">
+<a href="https://arxiv.org/abs/2612.22701"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg>Paper</a>
+<a href="https://github.com/DTPO-source/DTPO"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.3-5.27-1.29-5.27-5.7 0-1.26.45-2.3 1.2-3.1-.12-.3-.52-1.47.11-3.06 0 0 .98-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.75.8 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.2.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>Code</a>
+<a href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v14H2z M10 9l5 3-5 3z"/></svg>Demos</a>
+<a href="#system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v7H3z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>System</a>
+<a href="#citation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6v7l-4 5H4l3-6H4z M14 6h6v7l-4 5h-2l3-6h-3z"/></svg>BibTeX</a>
+</nav>
+</header>
+<section id="demo">
+<h2>Channel Measurement Demos</h2>
+<p>Compare 100 MHz channel measurements from our outdoor 5G network with the corresponding simulation in NVIDIA Aerial Omniverse Digital Twin (AODT).</p>
+<div class="grid">
+<figure><video class="teaser-video" autoplay controls muted loop playsinline preload="metadata" aria-label="Real-world 100 MHz channel measurement demo">
                 <source src="assets/videos/0817-web.mp4" type="video/mp4">
                 Your browser does not support the video tag.
-              </video>
-              <h2 class="teaser-video-title">Real-world 100 MHz Channel Measurements.</h2>
-            </div>
-            <div class="teaser-video-item">
-              <video class="teaser-video" autoplay controls muted loop playsinline preload="metadata" aria-label="AODT channel measurements">
+              </video><figcaption>Real-world 5G measurements</figcaption></figure>
+<figure><video class="teaser-video" autoplay controls muted loop playsinline preload="metadata" aria-label="AODT channel measurements">
                 <source src="assets/videos/0819-web.mp4" type="video/mp4">
                 Your browser does not support the video tag.
-              </video>
-              <h2 class="teaser-video-title">AODT Channel Measurements.</h2>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-light" aria-labelledby="abstract-title">
-      <div class="container is-max-desktop">
-        <div class="abstract-column">
-          <h2 class="title is-3" id="abstract-title">Abstract</h2>
-          <div class="abstract-content">
-            <p>Digital twins are key enablers for AI-native radio access networks (AI-RANs), supporting data generation, policy validation, and what-if analysis without disrupting operational networks. However, their utility depends on how faithfully they reproduce cellular behavior, while wireless digital-twin fidelity remains poorly understood. We present, to our knowledge, the first systematic study of the sim-to-real gap in a cellular digital twin. We construct a twin of a live 5G O-RAN deployment by coupling a map-based ray-tracing channel simulator with a full-stack O-RAN platform and quantify channel- and network-level discrepancies using real-world measurements. We then develop Digital-Twin Parameter Optimization (DTPO), a Bayesian optimization framework that calibrates environmental and radio parameters. Experiments show that the calibrated twin cannot reproduce instantaneous channel realizations accurately but matches network-level behavior, with mean gaps of 2.3%, 5.1%, and 5.5% for per-user throughput, block error rate, and channel quality indicator. Moreover, AI models and policies trained in the calibrated twin transfer to the real deployment without fine-tuning; a slicing policy achieves 89.1% eMBB satisfaction, 95.3% mMTC success, and a 3.1% URLLC delay-violation rate. These findings show that cellular digital-twin fidelity should be evaluated by network-level behavior rather than exact channel realizations.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero is-small" aria-label="System and results">
-      <div class="hero-body">
-        <div class="container is-widescreen">
-          <div class="results-carousel" id="results-carousel">
-            <button class="carousel-button previous" type="button" aria-label="Previous result">&#8249;</button>
-            <div class="carousel-track">
-              <article class="carousel-item">
-                <img class="result-image" src="assets/images/digital_twin.png" alt="DTPO real 5G network and digital-twin system overview" loading="lazy">
-                <h2 class="carousel-caption">DTPO System Overview</h2>
-              </article>
-              <article class="carousel-item">
-                <img class="result-image" src="assets/images/area.png" alt="DTPO outdoor experimental area with RU and UE locations" loading="lazy">
-                <h2 class="carousel-caption">DTPO Experimental Area</h2>
-              </article>
-              <article class="carousel-item">
-                <img class="result-image" src="assets/images/map.png" alt="DTPO outdoor measurement links across the experimental area" loading="lazy">
-                <h2 class="carousel-caption">DTPO Measurement Map</h2>
-              </article>
-            </div>
-            <button class="carousel-button next" type="button" aria-label="Next result">&#8250;</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const scrollButton = document.querySelector('.scroll-to-top');
-    window.addEventListener('scroll', () => {
-      scrollButton.classList.toggle('visible', window.pageYOffset > 300);
-    }, { passive: true });
-    scrollButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-    const track = document.querySelector('.carousel-track');
-    const items = [...document.querySelectorAll('.carousel-item')];
-    let activeSlide = 0;
-    function showSlide(index) {
-      activeSlide = (index + items.length) % items.length;
-      track.style.transform = `translateX(-${activeSlide * 100}%)`;
+              </video><figcaption>AODT simulation</figcaption></figure>
+</div>
+</section>
+<section id="abstract">
+<h2>Abstract</h2>
+<p>Digital twins are key enablers for AI-native radio access networks (AI-RANs), supporting data generation, policy validation, and what-if analysis without disrupting operational networks. However, their utility depends on how faithfully they reproduce cellular behavior, while wireless digital-twin fidelity remains poorly understood. We present, to our knowledge, the first systematic study of the sim-to-real gap in a cellular digital twin. We construct a twin of a live 5G O-RAN deployment by coupling a map-based ray-tracing channel simulator with a full-stack O-RAN platform and quantify channel- and network-level discrepancies using real-world measurements. We then develop Digital-Twin Parameter Optimization (DTPO), a Bayesian optimization framework that calibrates environmental and radio parameters. </p>
+<p>Experiments show that the calibrated twin cannot reproduce instantaneous channel realizations accurately but matches network-level behavior, with mean gaps of 2.3%, 5.1%, and 5.5% for per-user throughput, block error rate, and channel quality indicator. </p>
+<p>Moreover, AI models and policies trained in the calibrated twin transfer to the real deployment without fine-tuning; a slicing policy achieves 89.1% eMBB satisfaction, 95.3% mMTC success, and a 3.1% URLLC delay-violation rate. These findings show that cellular digital-twin fidelity should be evaluated by network-level behavior rather than exact channel realizations.</p>
+</section>
+<section id="system">
+<h2>System and Experimental Setup</h2>
+<figure><a href="assets/images/digital_twin.png"><img class="result-image" src="assets/images/digital_twin.png" alt="DTPO real 5G network and digital-twin system overview" loading="lazy"></a><figcaption>The live 5G network and its digital twin</figcaption></figure>
+<div class="grid">
+<figure><a href="assets/images/area.png"><img class="result-image" src="assets/images/area.png" alt="DTPO outdoor experimental area with RU and UE locations" loading="lazy"></a><figcaption>Outdoor test site and radio locations</figcaption></figure>
+<figure><a href="assets/images/map.png"><img class="result-image" src="assets/images/map.png" alt="DTPO outdoor measurement links across the experimental area" loading="lazy"></a><figcaption>Measurement links across the test site</figcaption></figure>
+</div>
+</section>
+<section id="citation">
+<div class="cite"><h2>BibTeX</h2><button type="button" hidden style="display:none">Copy</button></div>
+<pre><code>@misc{yan2026dtpo,
+  title = {Digital Twin for {5G AI-RAN}: Sim-to-Real Gap Measurement and Optimization},
+  author = {Yan, Peihao and Lin, Ruxin and Wang, Qijun and Zeng, Huacheng},
+  year = {2026},
+  eprint = {2612.22701},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2612.22701}
+}</code></pre>
+</section>
+<footer><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>
+const button = document.querySelector('button');
+const citation = document.querySelector('code');
+if (navigator.clipboard) {
+  button.hidden = false;
+  button.style.display = 'inline-flex';
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(citation.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      window.getSelection().selectAllChildren(citation);
+      button.textContent = 'Text selected';
     }
-    document.querySelector('.carousel-button.previous').addEventListener('click', () => showSlide(activeSlide - 1));
-    document.querySelector('.carousel-button.next').addEventListener('click', () => showSlide(activeSlide + 1));
-  </script>
+    setTimeout(() => button.textContent = 'Copy', 2000);
+  };
+}
+</script>
 </body>
 </html>
